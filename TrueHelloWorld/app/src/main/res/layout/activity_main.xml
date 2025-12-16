@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    tools:context=".MainActivity">
+
+    <!-- 服务器连接区域 -->
+    <TextView
+        android:id="@+id/title_server"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="服务器连接"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="16dp"/>
+
+    <EditText
+        android:id="@+id/server_url_input"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="服务器地址 (如: http://192.168.1.100:5001)"
+        android:text="http://192.168.1.100:5001"
+        android:inputType="textUri"
+        app:layout_constraintTop_toBottomOf="@id/title_server"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="8dp"/>
+
+    <Button
+        android:id="@+id/connect_button"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="连接服务器"
+        app:layout_constraintTop_toBottomOf="@id/server_url_input"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/disconnect_button"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"/>
+
+    <Button
+        android:id="@+id/disconnect_button"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="断开连接"
+        android:enabled="false"
+        app:layout_constraintTop_toBottomOf="@id/server_url_input"
+        app:layout_constraintStart_toEndOf="@id/connect_button"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="8dp"/>
+
+    <TextView
+        android:id="@+id/connection_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="状态: 未连接"
+        android:textColor="#FF5722"
+        app:layout_constraintTop_toBottomOf="@id/connect_button"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="8dp"/>
+
+    <!-- 分隔线 -->
+    <View
+        android:id="@+id/divider1"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#CCCCCC"
+        app:layout_constraintTop_toBottomOf="@id/connection_status"
+        android:layout_marginTop="16dp"/>
+
+    <!-- 特殊摄像头区域 -->
+    <TextView
+        android:id="@+id/title_special"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="特殊摄像头 (ID: 151)"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/divider1"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="16dp"/>
+
+    <Button
+        android:id="@+id/capture_button"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="拍照保存"
+        app:layout_constraintTop_toBottomOf="@id/title_special"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/stream_button"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"/>
+
+    <Button
+        android:id="@+id/stream_button"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="开始推流"
+        app:layout_constraintTop_toBottomOf="@id/title_special"
+        app:layout_constraintStart_toEndOf="@id/capture_button"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="8dp"/>
+
+    <!-- 分隔线 -->
+    <View
+        android:id="@+id/divider2"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#CCCCCC"
+        app:layout_constraintTop_toBottomOf="@id/capture_button"
+        android:layout_marginTop="16dp"/>
+
+    <!-- 普通摄像头区域 -->
+    <TextView
+        android:id="@+id/title_normal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="普通摄像头"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/divider2"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="16dp"/>
+
+    <Button
+        android:id="@+id/all_button"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="拍照保存"
+        app:layout_constraintTop_toBottomOf="@id/title_normal"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/all_stream_button"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"/>
+
+    <Button
+        android:id="@+id/all_stream_button"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="拍照并推流"
+        app:layout_constraintTop_toBottomOf="@id/title_normal"
+        app:layout_constraintStart_toEndOf="@id/all_button"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="8dp"/>
+
+    <!-- 状态显示区域 -->
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="智驾护航 - 摄像头客户端"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginBottom="32dp"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
